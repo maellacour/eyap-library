@@ -145,11 +145,11 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			}
 			if (internalRadius <= 0)
 			{
-				throw new ArgumentException("The internal radius needs to be strictly positive.", "internal");
+				throw new ArgumentException("The internal radius needs to be strictly positive.", "internalRadius");
 			}
 			if (internalRadius >= externalRadius)
 			{
-				throw new ArgumentException("The internal radius needs to be strictly greater than the external radius.", "internal");
+				throw new ArgumentException("The internal radius needs to be strictly smaller than the external radius.", "internalRadius");
 			}
 
 			// Implementation
@@ -194,11 +194,11 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			}
 			if (internalRadius <= 0)
 			{
-				throw new ArgumentException("The internal radius needs to be strictly positive.", "internal");
+				throw new ArgumentException("The internal radius needs to be strictly positive.", "internalRadius");
 			}
 			if (internalRadius >= externalRadius)
 			{
-				throw new ArgumentException("The internal radius needs to be strictly greater than the external radius.", "internal");
+				throw new ArgumentException("The internal radius needs to be strictly smaller than the external radius.", "internalRadius");
 			}
 
 			// Implementation
