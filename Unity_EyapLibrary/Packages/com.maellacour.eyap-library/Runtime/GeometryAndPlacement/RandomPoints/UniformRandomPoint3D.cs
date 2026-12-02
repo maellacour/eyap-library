@@ -228,6 +228,7 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 		/// <param name="holeRadius">The radius of the hole.</param>
 		/// <param name="externalRadius">The radius of the sphere.</param>
 		/// <returns>A random point inside the shape.</returns>
+		[Obsolete("Not implemented: always throws NotImplementedException. Will be removed in the next major version.")]
 		public static Vector3 GetInMeshByDiscarding(Mesh mesh, System.Random rng)
 		{
 			//TODO
