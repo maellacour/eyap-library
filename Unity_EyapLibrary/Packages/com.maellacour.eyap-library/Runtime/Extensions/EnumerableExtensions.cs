@@ -163,7 +163,7 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeighted<T>(this IEnumerable<T> e, Func<T, double> weightSelector)
-			=> RandomWeightedCore(e, e.ToDictionary(k => k, k => weightSelector(k)), false);
+			=> RandomWeightedCore(e, weightSelector, false);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights
@@ -174,7 +174,7 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeighted<T>(this IEnumerable<T> e, IDictionary<T, double> weights)
-			=> RandomWeightedCore(e, weights, false);
+			=> RandomWeightedCore(e, t => weights[t], false);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty
@@ -185,7 +185,7 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, Func<T, double> weightSelector)
-			=> RandomWeightedCore(e, e.ToDictionary(k => k, k => weightSelector(k)), true);
+			=> RandomWeightedCore(e, weightSelector, true);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty
@@ -196,13 +196,14 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, IDictionary<T, double> weights)
-			=> RandomWeightedCore(e, weights, true);
+			=> RandomWeightedCore(e, t => weights[t], true);
 
-		private static T RandomWeightedCore<T>(this IEnumerable<T> e, IDictionary<T, double> weights, bool fallbackToDefault)
+		private static T RandomWeightedCore<T>(IEnumerable<T> e, Func<T, double> weightSelector, bool fallbackToDefault)
 		{
+			List<(T item, double weight)> weightedItems = e.Select(t => (t, weightSelector(t))).ToList();
 			double accWeight = 0;
-			double target = rng.NextDouble() * weights.Values.Sum();
-			IEnumerable<T> res = e.SkipWhile(t => (accWeight += weights[t]) < target);
+			double target = rng.NextDouble() * weightedItems.Sum(w => w.weight);
+			IEnumerable<T> res = weightedItems.SkipWhile(w => (accWeight += w.weight) < target).Select(w => w.item);
 			return fallbackToDefault ? res.FirstOrDefault() : res.First();
 		}
 
