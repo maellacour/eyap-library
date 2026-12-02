@@ -1,4 +1,4 @@
-# Workflow to execute when a new tag is released. Update version and create release
+# Workflow to execute when a new tag is released. Sign the package and create release
 name: Tag release
 
 on:
@@ -9,12 +9,34 @@ on:
 jobs:
   create_release:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      UPM_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UPM_SERVICE_ACCOUNT_KEY_ID }}
+      UPM_SERVICE_ACCOUNT_KEY_SECRET: ${{ secrets.UPM_SERVICE_ACCOUNT_KEY_SECRET }}
+      UPM_ORG_ID: ${{ secrets.UPM_ORG_ID }}
+      PACKAGE_DIR: ./Unity_EyapLibrary/Packages/com.maellacour.eyap-library
+      DIST_DIR: /tmp/signed-upm-dist
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install Unity UPM CLI
+        run: |
+          curl -fsSL https://cdn.packages.unity.com/upm-cli/install.sh -o install.sh
+          bash install.sh
+          echo "$HOME/.upm/bin" >> "$GITHUB_PATH"
+      - name: Sign package
+        run: |
+          mkdir -p "$DIST_DIR"
+          upm pack "$PACKAGE_DIR" --organization-id "$UPM_ORG_ID" --destination "$DIST_DIR"
+      - name: Verify signed package
+        run: |
+          archive="$(ls "$DIST_DIR"/*.tgz)"
+          tar -tzf "$archive" | grep -qx 'package/package.json'
+          tar -tzf "$archive" | grep -qx 'package/.attestation.p7m'
+          echo "Signed: $(basename "$archive")"
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           body_path: ./Unity_EyapLibrary/Packages/com.maellacour.eyap-library/CHANGELOG.md
+          files: /tmp/signed-upm-dist/*.tgz
