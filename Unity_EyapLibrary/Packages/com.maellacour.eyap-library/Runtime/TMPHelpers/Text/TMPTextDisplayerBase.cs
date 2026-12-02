@@ -5,13 +5,13 @@ namespace EyapLibrary.TMPHelpers
 
 	public abstract class TMPTextDisplayerBase : MonoBehaviour
 	{
-		[SerializeField] protected TextMeshProUGUI _tmpText;
+		[SerializeField] protected TMP_Text _tmpText;
 
 		protected virtual void Awake()
 		{
 			if (_tmpText == null)
 			{
-				_tmpText = GetComponent<TextMeshProUGUI>();
+				_tmpText = GetComponent<TMP_Text>();
 			}
 		}
 
