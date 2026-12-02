@@ -66,7 +66,11 @@ namespace EyapLibrary.Utils
 		/// </summary>
 		/// <param name="dividend">The dividend</param>
 		/// <param name="divisor">The divisor</param>
-		/// <returns>dividend % divisor</returns>
-		public static int Modulo(int dividend, int divisor) => dividend - divisor * (int)Math.Floor(1f * dividend / divisor);
+		/// <returns>dividend % divisor, with the sign of the divisor</returns>
+		public static int Modulo(int dividend, int divisor)
+		{
+			int remainder = dividend % divisor;
+			return (remainder != 0 && (remainder < 0) != (divisor < 0)) ? remainder + divisor : remainder;
+		}
 	}
 }
