@@ -5,6 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Declare the minimum Unity version (`"unity": "6000.0"`) in `package.json`. The package already needed Unity 6 through `com.unity.ugui` 2.0.0.
+- CI: the tag release workflow signs the package with `upm pack` and attaches the signed tarball to the GitHub release, so Unity 6.3+ no longer reports the package as unsigned once OpenUPM publishes that tarball.
+- Tests: add tests for `EnumerableExtensions`, `GameObjectExtensions`, `MathUtils.Modulo`, `UniformRandomPoint3D`, `TMPTextDisplayer`, and a new `EyapLibrary.Data.Tests` assembly for `JsonSaver` and `EncryptedJsonSaver`.
+
+### Changed
+
+- Require `com.unity-atoms.unity-atoms-base-atoms` 4.6.2. Unity Atoms 4.6.1 and older do not compile on Unity 6.6 (`Object.GetInstanceID()` is obsolete as an error).
+- TMPHelpers: `TMPTextDisplayerBase` now accepts any `TMP_Text`, so the text displayers also work with 3D `TextMeshPro` components. Existing references to `TextMeshProUGUI` are kept.
+- Utils: `VersionDisplayer` accepts any `TMP_Text`, and its `_versionText` field is now private.
+- Utils: `EnumUtils.GetValues<T>()` and `GetValuesCount<T>()` are constrained to `Enum`, so a non-enum type is a compile error instead of an exception.
+- Data: `EncryptedJsonSaver` uses `Aes`, `RandomNumberGenerator` and an explicit SHA-1 key derivation instead of `Rijndael` and `RNGCryptoServiceProvider`, which modern .NET marks obsolete. The file format is unchanged: files saved by previous versions still load.
+- RandomPoints: `PoissonDisk3D` and `PoissonDisk3DGradient` now draw every random value from the given `System.Random`, so the same seed gives the same points. The points generated for a given seed differ from previous versions.
+
+### Deprecated
+
+- Utils: `MathUtils.Clamp`. Use `System.Math.Clamp`, which also throws when min is greater than max.
+- Data: `BinarySaver`. `BinaryFormatter` can run arbitrary code when it loads a tampered file, and modern .NET removed it. Use `JsonSaver` or `EncryptedJsonSaver`.
+- RandomPoints: `UniformRandomPoint3D.GetInMeshByDiscarding`, which was never implemented and always throws.
+
+### Removed
+
+- **BREAKING** Remove `TransformExtensions.SetLayerRecursively`. It duplicated `GameObjectExtensions.SetLayerRecursively` in the same namespace, so `gameObject.SetLayerRecursively(layer)` did not compile (ambiguous call). Calls written as `TransformExtensions.SetLayerRecursively(gameObject, layer)` must use `GameObjectExtensions` instead.
+- Remove the `SceneManagementDemo` sample. It belongs to the `com.maellacour.eyap-library.scenemanagement` package since 2.0.0 and no longer compiled here.
+- Remove `StopEffect.cs`, which was entirely commented out.
+
+### Fixed
+
+- RandomPoints: `GetInSphereByDiscarding` and `GetInSphericalShellByDiscarding` returned points of a cube half the size of the sphere and never discarded any point. They now return uniform points inside the sphere / shell.
+- RandomPoints: fix the argument exception messages of the annulus and spherical shell methods (the internal radius must be *smaller* than the external radius) and their parameter names.
+- Utils: `MathUtils.Modulo` returned wrong results for large values (for example `Modulo(123456789, 10)` returned -1) because it divided in single precision.
+- Extensions: `RandomWeighted` and `RandomWeightedOrDefault` threw on duplicate elements, and the dictionary overloads counted the weights of keys absent from the enumerable.
+- TMPHelpers: `TMPTextDisplayer` and `TMPInputFieldDisplayer` display an empty text for a null object instead of throwing, like the Smart displayers.
+- AtomsHelpers: `GradientConstant` now has its Atoms icon (the attribute was inside the doc comment). Remove the unused TextMeshPro reference of the assembly.
+- Editor: `SceneScreenshot` captures the Game View at its real size instead of the size of the focused editor window, and captures the Scene View in pixels instead of points on scaled displays.
+
 ## [2.4.0] - 2026-11-24
 
 ### Added
