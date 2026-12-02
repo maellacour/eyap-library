@@ -1,11 +1,13 @@
 ﻿namespace EyapLibrary.Data
 {
+    using System;
     using System.IO;
     using System.Runtime.Serialization.Formatters.Binary;
 
     /// <summary>
     /// Binary implementation of file saver
     /// </summary>
+    [Obsolete("BinaryFormatter can run arbitrary code when it loads a tampered file, and modern .NET removed it. Use JsonSaver or EncryptedJsonSaver instead.")]
     public class BinarySaver<T> : FileSaver<T> where T : IDataStore
     {
         public BinarySaver(string filename)
