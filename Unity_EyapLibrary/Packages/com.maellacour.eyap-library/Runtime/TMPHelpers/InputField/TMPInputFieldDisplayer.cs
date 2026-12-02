@@ -1,5 +1,6 @@
 namespace EyapLibrary.TMPHelpers
 {
+	using System;
 	using TMPro;
 	using UnityEngine;
 
@@ -37,7 +38,7 @@ namespace EyapLibrary.TMPHelpers
 
 		public override void UpdateTextField(object value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value.ToString());
+			_tmpInputField?.SetTextWithoutNotify(Convert.ToString(value));
 		}
 	}
 }
