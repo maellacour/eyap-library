@@ -84,16 +84,17 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 
 			// Implementation
 			float sqrRadius = radius * radius;
-			const int maxTryCount = 20; // Should be enough, probability of success is 53%.
+			float diameter = 2 * radius;
+			const int maxTryCount = 100; // Probability of success is 52% per try.
 			int tryIndex = 0;
 			Vector3 point;
 			float sqrMagnitude;
 			do
 			{
 				tryIndex++;
-				point = GetInCuboid(radius, radius, radius, rng);
+				point = GetInCuboid(diameter, diameter, diameter, rng);
 				sqrMagnitude = point.sqrMagnitude;
-			} while (sqrMagnitude > 1 && tryIndex < maxTryCount);
+			} while (sqrMagnitude > sqrRadius && tryIndex < maxTryCount);
 			if (tryIndex == maxTryCount && sqrMagnitude > sqrRadius)
 			{
 				throw new Exception("Can't find an acceptable point.");
@@ -203,6 +204,7 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			// Implementation
 			float sqrExternalRadius = externalRadius * externalRadius;
 			float sqrInternalRadius = internalRadius * internalRadius;
+			float diameter = 2 * externalRadius;
 			const int maxTryCount = 100;
 			int tryIndex = 0;
 			Vector3 point;
@@ -210,10 +212,10 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			do
 			{
 				tryIndex++;
-				point = GetInCuboid(externalRadius, externalRadius, externalRadius, rng);
+				point = GetInCuboid(diameter, diameter, diameter, rng);
 				sqrMagnitude = point.sqrMagnitude;
-			} while (sqrMagnitude > sqrExternalRadius && sqrMagnitude < sqrInternalRadius && tryIndex < maxTryCount);
-			if (tryIndex >= maxTryCount && sqrMagnitude > sqrExternalRadius && sqrMagnitude < sqrInternalRadius)
+			} while ((sqrMagnitude > sqrExternalRadius || sqrMagnitude < sqrInternalRadius) && tryIndex < maxTryCount);
+			if (sqrMagnitude > sqrExternalRadius || sqrMagnitude < sqrInternalRadius)
 			{
 				throw new Exception("Can't find an acceptable random point.");
 			}
