@@ -5,8 +5,7 @@ namespace EyapLibrary.Utils
 
 	public class VersionDisplayer : MonoBehaviour
 	{
-		[SerializeField]
-		public TextMeshProUGUI _versionText;
+		[SerializeField] private TMP_Text _versionText;
 
 		public void Start()
 		{
