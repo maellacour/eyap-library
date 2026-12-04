@@ -41,6 +41,7 @@ namespace EyapLibrary.Utils
 		/// <param name="min">The minimum value.</param>
 		/// <param name="max">The maximum value, need to be more than min.</param>
 		/// <returns>The clamped value.</returns>
+		[Obsolete("Use System.Math.Clamp instead, which also throws when min is greater than max.")]
 		public static int Clamp(int value, int min, int max)
 		{
 			if (min > max)
