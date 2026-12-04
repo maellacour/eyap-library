@@ -4,14 +4,29 @@ namespace EyapLibrary.Extensions
 	using System.Linq;
 	using System.Collections.Generic;
 
+	/// <summary>
+	/// Extension methods for enumerables: random picks, shuffle and filters.
+	/// </summary>
 	public static class EnumerableExtensions
 	{
-		// The random number generator
+		/// <summary>
+		/// The random number generator used by the methods that do not take one
+		/// </summary>
 		public static Random rng = new Random();
 
+		/// <summary>
+		/// How the values given to Random and RandomOrDefault restrict the pick.
+		/// </summary>
 		public enum SelectionMode
 		{
+			/// <summary>
+			/// Pick only among the given values.
+			/// </summary>
 			Intersect,
+
+			/// <summary>
+			/// Pick among every element but the given values.
+			/// </summary>
 			Except
 		}
 

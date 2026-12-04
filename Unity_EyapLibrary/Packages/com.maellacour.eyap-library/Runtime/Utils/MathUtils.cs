@@ -3,6 +3,9 @@ namespace EyapLibrary.Utils
 	using System;
 	using System.Linq;
 
+	/// <summary>
+	/// Math helpers for integers.
+	/// </summary>
 	public static class MathUtils
 	{
 		#region Max

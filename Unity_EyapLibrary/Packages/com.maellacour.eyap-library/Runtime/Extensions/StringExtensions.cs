@@ -3,6 +3,9 @@ namespace EyapLibrary.Extensions
 	using System;
 	using System.IO;
 
+	/// <summary>
+	/// Extension methods for strings.
+	/// </summary>
 	public static class StringExtensions
 	{
 		/// <summary>

@@ -13,6 +13,10 @@
 		/// </summary>
 		protected readonly string _tempFilePath;
 
+		/// <summary>
+		/// Instantiate a json saver.
+		/// </summary>
+		/// <param name="filename">The filename (including extension) to use.</param>
 		public JsonSaver(string filename)
 			: base(filename)
 		{
@@ -78,6 +82,10 @@
 			return new StreamWriter(new FileStream(_tempFilePath, FileMode.Create));
 		}
 
+		/// <summary>
+		/// Gets the stream the save file is read from.
+		/// </summary>
+		/// <returns>The read stream.</returns>
 		protected virtual StreamReader GetReadStream()
 		{
 			return new StreamReader(new FileStream(_filePath, FileMode.Open));

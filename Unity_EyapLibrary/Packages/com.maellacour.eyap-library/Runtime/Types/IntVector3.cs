@@ -73,6 +73,7 @@
 			this.z = z;
 		}
 
+		/// <inheritdoc />
 		public override bool Equals(object other)
 		{
 			if (ReferenceEquals(null, other))
@@ -84,6 +85,7 @@
 			return IsEqual((IntVector3)other);
 		}
 
+		/// <inheritdoc />
 		public bool Equals(IntVector3 other)
 		{
 			// if (ReferenceEquals(null, other)) return false; // struct can't be null
@@ -100,61 +102,95 @@
 			return (x, y, z).GetHashCode();
 		}
 
+		/// <inheritdoc />
 		public override string ToString()
 		{
 			return string.Format("X: {0}, Y: {1}, Z: {2}", x, y, z);
 		}
 
+		/// <summary>
+		/// Whether both vectors have the same components
+		/// </summary>
 		public static bool operator ==(IntVector3 left, IntVector3 right)
 		{
 			return left.Equals(right);
 		}
 
+		/// <summary>
+		/// Whether the vectors differ by at least one component
+		/// </summary>
 		public static bool operator !=(IntVector3 left, IntVector3 right)
 		{
 			return !left.Equals(right);
 		}
 
+		/// <summary>
+		/// Converts to a Vector3
+		/// </summary>
 		public static implicit operator Vector3(IntVector3 vector)
 		{
 			return new Vector3(vector.x, vector.y, vector.z);
 		}
 
+		/// <summary>
+		/// Converts from a Vector3, truncating each component towards zero
+		/// </summary>
 		public static explicit operator IntVector3(Vector3 vector)
 		{
 			return new IntVector3((int)vector.x, (int)vector.y, (int)vector.z);
 		}
 
+		/// <summary>
+		/// Adds two vectors component by component
+		/// </summary>
 		public static IntVector3 operator +(IntVector3 left, IntVector3 right)
 		{
 			return new IntVector3(left.x + right.x, left.y + right.y, left.z + right.z);
 		}
 
+		/// <summary>
+		/// Subtracts two vectors component by component
+		/// </summary>
 		public static IntVector3 operator -(IntVector3 left, IntVector3 right)
 		{
 			return new IntVector3(left.x - right.x, left.y - right.y, left.z - right.z);
 		}
 
+		/// <summary>
+		/// Multiplies each component by an integer
+		/// </summary>
 		public static IntVector3 operator *(int scale, IntVector3 left)
 		{
 			return new IntVector3(left.x * scale, left.y * scale, left.z * scale);
 		}
 
+		/// <summary>
+		/// Multiplies each component by an integer
+		/// </summary>
 		public static IntVector3 operator *(IntVector3 left, int scale)
 		{
 			return new IntVector3(left.x * scale, left.y * scale, left.z * scale);
 		}
 
+		/// <summary>
+		/// Multiplies each component by a float. The result is a Vector3
+		/// </summary>
 		public static Vector3 operator *(float scale, IntVector3 left)
 		{
 			return new Vector3(left.x * scale, left.y * scale, left.z * scale);
 		}
 
+		/// <summary>
+		/// Multiplies each component by a float. The result is a Vector3
+		/// </summary>
 		public static Vector3 operator *(IntVector3 left, float scale)
 		{
 			return new Vector3(left.x * scale, left.y * scale, left.z * scale);
 		}
 
+		/// <summary>
+		/// Negates each component
+		/// </summary>
 		public static IntVector3 operator -(IntVector3 left)
 		{
 			return new IntVector3(-left.x, -left.y, -left.z);

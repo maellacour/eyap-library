@@ -4,6 +4,9 @@ namespace EyapLibrary.Utils
 	using System.Collections.Generic;
 	using System.Linq;
 
+	/// <summary>
+	/// Helpers for enum types.
+	/// </summary>
 	public static class EnumUtils
 	{
 		/// <summary>

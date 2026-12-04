@@ -6,6 +6,10 @@ namespace EyapLibrary.Editor
 	using UnityEditor.ShortcutManagement;
 	using UnityEngine;
 
+	/// <summary>
+	/// Editor tool that captures the Scene View and the Game View as timestamped PNG files,
+	/// saved in the Screenshots folder at the project root.
+	/// </summary>
 	public static class SceneScreenshot
 	{
 		// Anchored to the Unity project root (next to Assets/, Packages/, etc.)

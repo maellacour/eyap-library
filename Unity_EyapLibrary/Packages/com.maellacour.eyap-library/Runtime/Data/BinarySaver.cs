@@ -10,6 +10,10 @@
 	[Obsolete("BinaryFormatter can run arbitrary code when it loads a tampered file, and modern .NET removed it. Use JsonSaver or EncryptedJsonSaver instead.")]
 	public class BinarySaver<T> : FileSaver<T> where T : IDataStore
 	{
+		/// <summary>
+		/// Instantiate a binary saver.
+		/// </summary>
+		/// <param name="filename">The filename (including extension) to use.</param>
 		public BinarySaver(string filename)
 			: base(filename)
 		{

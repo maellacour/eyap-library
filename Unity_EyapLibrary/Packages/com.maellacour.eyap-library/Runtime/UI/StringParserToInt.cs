@@ -3,6 +3,10 @@ namespace EyapLibrary.UI
 	using UnityEngine;
 	using UnityEngine.Events;
 
+	/// <summary>
+	/// Parses a text into an integer and sends it to a Unity Event,
+	/// for example between an input field and a listener that takes an int.
+	/// </summary>
 	public class StringParserToInt : MonoBehaviour
 	{
 		[SerializeField] private UnityEvent<int> _unityEventResponse;

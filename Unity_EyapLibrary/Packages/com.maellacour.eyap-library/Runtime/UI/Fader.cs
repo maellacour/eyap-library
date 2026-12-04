@@ -5,6 +5,9 @@ namespace EyapLibrary.UI
 	using UnityEngine.UI;
 	using UnityAtoms.BaseAtoms;
 
+	/// <summary>
+	/// Fades a UI image in and out, then raises a bool event: true after a fade in, false after a fade out.
+	/// </summary>
 	public class Fader : MonoBehaviour
 	{
 		[SerializeField] private Image _fadeImage;
@@ -15,6 +18,10 @@ namespace EyapLibrary.UI
 
 		private Coroutine _runningFade;
 
+		/// <summary>
+		/// Fade to the fade color or to clear.
+		/// </summary>
+		/// <param name="isFadingIn">True to fade from clear to the fade color, false to fade from the fade color to clear.</param>
 		public void Fade(bool isFadingIn) => StartFade(FadeCoroutine(isFadingIn));
 		/// <summary>
 		/// Fade from clear to the fade color.

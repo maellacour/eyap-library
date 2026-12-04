@@ -3,6 +3,9 @@ namespace EyapLibrary.Extensions
 	using System;
 	using UnityEngine;
 
+	/// <summary>
+	/// Extension methods for <see cref="GameObject" />.
+	/// </summary>
 	public static class GameObjectExtensions
 	{
 		/// <summary>

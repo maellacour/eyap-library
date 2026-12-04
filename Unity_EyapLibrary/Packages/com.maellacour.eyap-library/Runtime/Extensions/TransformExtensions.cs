@@ -3,6 +3,9 @@ namespace EyapLibrary.Extensions
 	using System.Collections.Generic;
 	using UnityEngine;
 
+	/// <summary>
+	/// Extension methods for <see cref="Transform" />.
+	/// </summary>
 	public static class TransformExtensions
 	{
 		/// <summary>
