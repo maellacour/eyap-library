@@ -38,7 +38,7 @@ namespace EyapLibrary.UI
 
 		IEnumerator FadeCoroutine(bool isFadeIn)
 		{
-			for (float i = 0; i <= 1; i += Time.deltaTime / _fadeDuration)
+			for (float i = 0; i <= 1; i += Time.unscaledDeltaTime / _fadeDuration)
 			{
 				_fadeImage.color = new Color(0, 0, 0, isFadeIn ? i : 1 - i);
 				yield return null;
