@@ -72,7 +72,9 @@ namespace EyapLibrary.Data
 		/// <returns>The read stream.</returns>
 		protected override StreamReader GetReadStream()
 		{
-			FileStream underlyingStream = new FileStream(_filePath, FileMode.Open);
+			// The file is read at once: a CryptoStream does not close its underlying stream when the decryption fails,
+			// which kept the save file open.
+			MemoryStream underlyingStream = new MemoryStream(File.ReadAllBytes(_filePath));
 
 			byte[] iv = new byte[k_InitializationVectorLength];
 			underlyingStream.Read(iv, 0, k_InitializationVectorLength);

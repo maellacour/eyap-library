@@ -145,6 +145,17 @@ namespace EyapLibrary.Data.Tests
 		}
 
 		[Test]
+		public void EncryptedJsonSaver_UnreadableFile_IsNotKeptOpen()
+		{
+			string path = FileSaver<TestData>.GetFinalSaveFilename(_fileName);
+			File.WriteAllBytes(path, new byte[100]);
+
+			Assert.Catch(() => new EncryptedJsonSaver<TestData>(_fileName).Load(out TestData loaded));
+
+			Assert.DoesNotThrow(() => File.Delete(path));
+		}
+
+		[Test]
 		public void EncryptedJsonSaver_SaveThenLoad_ReturnsSameData()
 		{
 			EncryptedJsonSaver<TestData> saver = new EncryptedJsonSaver<TestData>(_fileName);
