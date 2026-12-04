@@ -8,37 +8,37 @@ namespace EyapLibrary.TMPHelpers
 	{
 		public override void UpdateTextField(string value)
 		{
-			_tmpText?.SetText(value);
+			SetText(value);
 		}
 
 		public override void UpdateTextField(int value)
 		{
-			_tmpText?.SetText(value.ToString());
+			SetText(value.ToString());
 		}
 
 		public override void UpdateTextField(float value)
 		{
-			_tmpText?.SetText(value.ToString());
+			SetText(value.ToString());
 		}
 
 		public override void UpdateTextField(bool value)
 		{
-			_tmpText?.SetText(value.ToString());
+			SetText(value.ToString());
 		}
 
 		public override void UpdateTextField(Vector3 value)
 		{
-			_tmpText?.SetText(value.ToString());
+			SetText(value.ToString());
 		}
 
 		public override void UpdateTextField(Vector2 value)
 		{
-			_tmpText?.SetText(value.ToString());
+			SetText(value.ToString());
 		}
 
 		public override void UpdateTextField(object value)
 		{
-			_tmpText?.SetText(Convert.ToString(value));
+			SetText(Convert.ToString(value));
 		}
 	}
 }

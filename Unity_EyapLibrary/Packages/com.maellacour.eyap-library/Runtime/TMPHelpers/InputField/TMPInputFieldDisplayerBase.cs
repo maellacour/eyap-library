@@ -15,6 +15,18 @@ namespace EyapLibrary.TMPHelpers
 			}
 		}
 
+		/// <summary>
+		/// Sets the text of the input field, if there is one, without notifying its listeners.
+		/// </summary>
+		/// <param name="text">The text to display.</param>
+		protected void SetText(string text)
+		{
+			if (_tmpInputField != null)
+			{
+				_tmpInputField.SetTextWithoutNotify(text);
+			}
+		}
+
 		public abstract void UpdateTextField(string value);
 
 		public abstract void UpdateTextField(int value);
