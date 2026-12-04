@@ -119,7 +119,7 @@ All editor scripts live here under the `EyapLibrary.Editor` namespace with `incl
 
 ### Tests
 
-Modules that have tests: Data, Extensions, FilesManagement, GeometryAndPlacement, GeometryAndPlacement.RandomPoints, LocalizationHelpers, TMPHelpers, Utils. Tests live in a `Tests/` subfolder inside the module, use NUnit, are Editor-only, and follow the naming pattern `EyapLibrary.{Module}.Tests`.
+Modules that have tests: Data, Extensions, FilesManagement, GeometryAndPlacement, GeometryAndPlacement.RandomPoints, LocalizationHelpers, TMPHelpers, UI, Utils. Tests live in a `Tests/` subfolder inside the module, use NUnit, are Editor-only, and follow the naming pattern `EyapLibrary.{Module}.Tests`.
 
 Test asmdefs must be real test assemblies so they don't leak into consumer projects: `defineConstraints: ["UNITY_INCLUDE_TESTS"]`, `autoReferenced: false`, references `UnityEngine.TestRunner` and `UnityEditor.TestRunner`, `overrideReferences: true` with `precompiledReferences: ["nunit.framework.dll"]`, `includePlatforms: ["Editor"]`. The dev project embeds the package, so its tests run there without a `testables` entry; other projects must list the package under `testables` to run them.
 

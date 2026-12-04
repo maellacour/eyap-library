@@ -11,7 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Declare the minimum Unity version (`"unity": "6000.0"`) in `package.json`. The package already needed Unity 6 through `com.unity.ugui` 2.0.0.
 - CI: the tag release workflow signs the package with `upm pack` and attaches the signed tarball to the GitHub release, so Unity 6.3+ no longer reports the package as unsigned once OpenUPM publishes that tarball.
-- Tests: add tests for `EnumerableExtensions`, `GameObjectExtensions`, `MathUtils.Modulo`, `UniformRandomPoint3D`, `TMPTextDisplayer`, and a new `EyapLibrary.Data.Tests` assembly for `JsonSaver` and `EncryptedJsonSaver`.
+- Data: `EncryptedJsonSaver` has a constructor taking a password, from which the key is derived instead of the device identifier. `SystemInfo.deviceUniqueIdentifier` can change when the application is reinstalled on iOS or Android, and the save file can then no longer be read.
+- Extensions: `RandomWeighted` and `RandomWeightedOrDefault` overloads taking a `System.Random`, like `Shuffle`, `Random` and `RandomOrDefault`.
+- UI: `Fader` has a fade color field, black by default.
+- Docs: every public type and member has an XML doc comment.
+- Tests: add tests for `EnumerableExtensions`, `GameObjectExtensions`, `MathUtils.Modulo`, `UniformRandomPoint3D`, `TMPTextDisplayer`, and the new `EyapLibrary.Data.Tests` and `EyapLibrary.UI.Tests` assemblies for `JsonSaver`, `EncryptedJsonSaver` and `StringParserToInt`.
 
 ### Changed
 
@@ -21,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Utils: `EnumUtils.GetValues<T>()` and `GetValuesCount<T>()` are constrained to `Enum`, so a non-enum type is a compile error instead of an exception.
 - Data: `EncryptedJsonSaver` uses `Aes`, `RandomNumberGenerator` and an explicit SHA-1 key derivation instead of `Rijndael` and `RNGCryptoServiceProvider`, which modern .NET marks obsolete. The file format is unchanged: files saved by previous versions still load.
 - RandomPoints: `PoissonDisk3D` and `PoissonDisk3DGradient` now draw every random value from the given `System.Random`, so the same seed gives the same points. The points generated for a given seed differ from previous versions.
+- Data: `JsonSaver` and `EncryptedJsonSaver` write to a temporary file (`<save file>.tmp`) which replaces the save file once the write is complete, so a crash or an error during a save keeps the previous save. A subclass overriding `GetWriteStream` must write to `_tempFilePath` to get the same guarantee.
+- UI: `StringParserToInt.ParseFromString` ignores a text that is not an integer, such as the empty text of an input field, instead of throwing.
+- UI: `Fader` uses unscaled time, so it keeps fading while `Time.timeScale` is 0.
+- TMPHelpers: the displayers check their text component with Unity's null check instead of `?.`, which does not see a destroyed component.
+- CI: the body of a GitHub release is the changelog section of the released version instead of the whole changelog. The manual release workflow uses `action-gh-release` v2.
 
 ### Deprecated
 
@@ -43,6 +52,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - TMPHelpers: `TMPTextDisplayer` and `TMPInputFieldDisplayer` display an empty text for a null object instead of throwing, like the Smart displayers.
 - AtomsHelpers: `GradientConstant` now has its Atoms icon (the attribute was inside the doc comment). Remove the unused TextMeshPro reference of the assembly.
 - Editor: `SceneScreenshot` captures the Game View at its real size instead of the size of the focused editor window, and captures the Scene View in pixels instead of points on scaled displays.
+- Data: `EncryptedJsonSaver` kept the save file open when it could not decrypt it, so the file could not be written again.
+- UI: starting a `Fader` fade while another one is running stops the running one, instead of both changing the image each frame.
+- Extensions: `WithStarting` and `WithEnding` compare ordinally. They depended on the current culture, for which "ß" ends with "ss".
+- Utils: `PersistentSingleton` no longer marks a duplicate instance as `DontDestroyOnLoad` before it is destroyed.
+- CommonManagers: remove the unused reference to the Utils assembly.
 
 ## [2.4.0] - 2026-11-24
 
