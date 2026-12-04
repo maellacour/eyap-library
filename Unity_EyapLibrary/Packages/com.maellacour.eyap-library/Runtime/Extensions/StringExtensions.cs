@@ -23,7 +23,7 @@ namespace EyapLibrary.Extensions
 			for (int i = 0; i < starting.Length; i++)
 			{
 				string tmp = starting.Left(i) + value;
-				if (tmp.StartsWith(starting))
+				if (tmp.StartsWith(starting, StringComparison.Ordinal))
 				{
 					return tmp;
 				}
@@ -49,7 +49,7 @@ namespace EyapLibrary.Extensions
 			for (int i = 0; i < ending.Length; i++)
 			{
 				string tmp = value + ending.Right(i);
-				if (tmp.EndsWith(ending))
+				if (tmp.EndsWith(ending, StringComparison.Ordinal))
 				{
 					return tmp;
 				}

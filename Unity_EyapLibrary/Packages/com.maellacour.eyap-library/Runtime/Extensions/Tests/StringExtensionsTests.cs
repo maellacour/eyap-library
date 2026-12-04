@@ -11,6 +11,7 @@ namespace EyapLibrary.Extensions.Tests
 		[TestCase("foobar", "bar", ExpectedResult = "foobar")]
 		[TestCase("foobar", "Bar", ExpectedResult = "foobarBar")]
 		[TestCase("", "bar", ExpectedResult = "bar")]
+		[TestCase("\u00DF", "ss", ExpectedResult = "\u00DFss")]
 		public string WithEndingTest(string value, string ending)
 		{
 			return value.WithEnding(ending);
@@ -21,6 +22,7 @@ namespace EyapLibrary.Extensions.Tests
 		[TestCase("foobar", "foo", ExpectedResult = "foobar")]
 		[TestCase("foobar", "Foo", ExpectedResult = "Foofoobar")]
 		[TestCase("", "foo", ExpectedResult = "foo")]
+		[TestCase("\u00DF", "ss", ExpectedResult = "ss\u00DF")]
 		public string WithStartingTest(string value, string ending)
 		{
 			return value.WithStarting(ending);
