@@ -8,7 +8,10 @@
 		protected override void Awake()
 		{
 			base.Awake();
-			DontDestroyOnLoad(gameObject);
+			if (instance == this)
+			{
+				DontDestroyOnLoad(gameObject);
+			}
 		}
 	}
 }
