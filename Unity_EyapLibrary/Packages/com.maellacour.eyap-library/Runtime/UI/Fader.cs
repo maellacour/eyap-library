@@ -12,23 +12,37 @@ namespace EyapLibrary.UI
 
 		[SerializeField] private BoolEvent _fadeCompleted;
 
-		public void Fade(bool isFadingIn) => StartCoroutine(FadeCoroutine(isFadingIn));
+		private Coroutine _runningFade;
+
+		public void Fade(bool isFadingIn) => StartFade(FadeCoroutine(isFadingIn));
 		/// <summary>
 		/// Fade from clear to black.
 		/// </summary>
-		public void FadeIn() => StartCoroutine(FadeCoroutine(true));
+		public void FadeIn() => StartFade(FadeCoroutine(true));
 		/// <summary>
 		/// Fade from black to clear.
 		/// </summary>
-		public void FadeOut() => StartCoroutine(FadeCoroutine(false));
+		public void FadeOut() => StartFade(FadeCoroutine(false));
 		/// <summary>
 		/// Fade from clear to black, then back to clear once the first fade ends.
 		/// </summary>
-		public void FadeInOut() => StartCoroutine(FadeSequenceCoroutine(true));
+		public void FadeInOut() => StartFade(FadeSequenceCoroutine(true));
 		/// <summary>
 		/// Fade from black to clear, then back to black once the first fade ends.
 		/// </summary>
-		public void FadeOutIn() => StartCoroutine(FadeSequenceCoroutine(false));
+		public void FadeOutIn() => StartFade(FadeSequenceCoroutine(false));
+
+		/// <summary>
+		/// Starts a fade, replacing the one still running if any.
+		/// </summary>
+		private void StartFade(IEnumerator fade)
+		{
+			if (_runningFade != null)
+			{
+				StopCoroutine(_runningFade);
+			}
+			_runningFade = StartCoroutine(fade);
+		}
 
 		IEnumerator FadeSequenceCoroutine(bool isFadeInFirst)
 		{
