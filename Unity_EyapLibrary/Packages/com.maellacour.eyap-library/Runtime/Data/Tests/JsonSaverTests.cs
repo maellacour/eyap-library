@@ -168,6 +168,30 @@ namespace EyapLibrary.Data.Tests
 			StringAssert.DoesNotContain("Eyap", File.ReadAllText(FileSaver<TestData>.GetFinalSaveFilename(_fileName)));
 		}
 
+		[Test]
+		public void EncryptedJsonSaver_WithPassword_SaveThenLoad_ReturnsSameData()
+		{
+			new EncryptedJsonSaver<TestData>(_fileName, "password").Save(new TestData { score = 42, playerName = "Eyap" });
+
+			Assert.IsTrue(new EncryptedJsonSaver<TestData>(_fileName, "password").Load(out TestData loaded));
+			Assert.AreEqual(42, loaded.score);
+			Assert.AreEqual("Eyap", loaded.playerName);
+		}
+
+		[Test]
+		public void EncryptedJsonSaver_WrongPassword_CannotLoad()
+		{
+			new EncryptedJsonSaver<TestData>(_fileName, "password").Save(new TestData { score = 42, playerName = "Eyap" });
+
+			Assert.Catch(() => new EncryptedJsonSaver<TestData>(_fileName, "other password").Load(out TestData loaded));
+		}
+
+		[Test]
+		public void EncryptedJsonSaver_EmptyPassword_Throws()
+		{
+			Assert.Throws<ArgumentException>(() => new EncryptedJsonSaver<TestData>(_fileName, string.Empty));
+		}
+
 		/// <summary>
 		/// Save files written before the switch from Rijndael to AES must stay readable.
 		/// </summary>
