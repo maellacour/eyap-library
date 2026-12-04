@@ -52,7 +52,7 @@ namespace EyapLibrary.Data
 		/// <returns>The write stream.</returns>
 		protected override StreamWriter GetWriteStream()
 		{
-			FileStream underlyingStream = new FileStream(_filePath, FileMode.Create);
+			FileStream underlyingStream = new FileStream(_tempFilePath, FileMode.Create);
 
 			byte[] iv = new byte[k_InitializationVectorLength];
 			using (RandomNumberGenerator random = RandomNumberGenerator.Create())

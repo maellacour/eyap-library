@@ -25,6 +25,39 @@ namespace EyapLibrary.Data.Tests
 			{ }
 		}
 
+		/// <summary>
+		/// A saver whose save fails after the file was opened for writing.
+		/// </summary>
+		private class InterruptedJsonSaver : JsonSaver<TestData>
+		{
+			public InterruptedJsonSaver(string filename)
+				: base(filename)
+			{
+			}
+
+			protected override StreamWriter GetWriteStream()
+			{
+				base.GetWriteStream().Dispose();
+				throw new IOException("Simulated failure");
+			}
+		}
+
+		/// <summary>
+		/// A saver written before the temporary file existed: its write stream writes directly to the save file.
+		/// </summary>
+		private class DirectJsonSaver : JsonSaver<TestData>
+		{
+			public DirectJsonSaver(string filename)
+				: base(filename)
+			{
+			}
+
+			protected override StreamWriter GetWriteStream()
+			{
+				return new StreamWriter(new FileStream(_filePath, FileMode.Create));
+			}
+		}
+
 		private string _fileName;
 
 		[SetUp]
@@ -37,6 +70,7 @@ namespace EyapLibrary.Data.Tests
 		public void TearDown()
 		{
 			File.Delete(FileSaver<TestData>.GetFinalSaveFilename(_fileName));
+			File.Delete(FileSaver<TestData>.GetFinalSaveFilename(_fileName) + ".tmp");
 		}
 
 		[Test]
@@ -49,6 +83,56 @@ namespace EyapLibrary.Data.Tests
 			Assert.IsTrue(saver.Load(out TestData loaded));
 			Assert.AreEqual(42, loaded.score);
 			Assert.AreEqual("Eyap", loaded.playerName);
+		}
+
+		[Test]
+		public void JsonSaver_SaveOverExistingFile_ReplacesData()
+		{
+			JsonSaver<TestData> saver = new JsonSaver<TestData>(_fileName);
+			saver.Save(new TestData { score = 1, playerName = "First" });
+
+			saver.Save(new TestData { score = 2, playerName = "Second" });
+
+			Assert.IsTrue(saver.Load(out TestData loaded));
+			Assert.AreEqual(2, loaded.score);
+			Assert.AreEqual("Second", loaded.playerName);
+			Assert.IsFalse(File.Exists(FileSaver<TestData>.GetFinalSaveFilename(_fileName) + ".tmp"));
+		}
+
+		[Test]
+		public void JsonSaver_FailedSave_KeepsPreviousFile()
+		{
+			new JsonSaver<TestData>(_fileName).Save(new TestData { score = 42, playerName = "Eyap" });
+
+			Assert.Throws<IOException>(() => new InterruptedJsonSaver(_fileName).Save(new TestData { score = 0, playerName = "Lost" }));
+
+			Assert.IsTrue(new JsonSaver<TestData>(_fileName).Load(out TestData loaded));
+			Assert.AreEqual(42, loaded.score);
+			Assert.AreEqual("Eyap", loaded.playerName);
+		}
+
+		[Test]
+		public void JsonSaver_SubclassWritingDirectlyToTheSaveFile_StillSaves()
+		{
+			DirectJsonSaver saver = new DirectJsonSaver(_fileName);
+
+			saver.Save(new TestData { score = 42, playerName = "Eyap" });
+
+			Assert.IsTrue(saver.Load(out TestData loaded));
+			Assert.AreEqual(42, loaded.score);
+		}
+
+		[Test]
+		public void EncryptedJsonSaver_SaveOverExistingFile_ReplacesData()
+		{
+			EncryptedJsonSaver<TestData> saver = new EncryptedJsonSaver<TestData>(_fileName);
+			saver.Save(new TestData { score = 1, playerName = "First" });
+
+			saver.Save(new TestData { score = 2, playerName = "Second" });
+
+			Assert.IsTrue(saver.Load(out TestData loaded));
+			Assert.AreEqual(2, loaded.score);
+			Assert.AreEqual("Second", loaded.playerName);
 		}
 
 		[Test]

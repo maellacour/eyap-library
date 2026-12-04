@@ -8,13 +8,20 @@
 	/// </summary>
 	public class JsonSaver<T> : FileSaver<T> where T : IDataStore
 	{
+		/// <summary>
+		/// The file the write stream writes to. It replaces the save file once the save is complete.
+		/// </summary>
+		protected readonly string _tempFilePath;
+
 		public JsonSaver(string filename)
 			: base(filename)
 		{
+			_tempFilePath = _filePath + ".tmp";
 		}
 
 		/// <summary>
-		/// Save the specified data store
+		/// Save the specified data store. The data is written to a temporary file which then replaces the save file,
+		/// so a crash or an error during the save leaves the previous save file intact.
 		/// </summary>
 		public override void Save(T data)
 		{
@@ -24,6 +31,21 @@
 			{
 				string json = JsonUtility.ToJson(data);
 				writer.Write(json);
+			}
+
+			// A subclass may still override GetWriteStream to write directly to the save file.
+			if (!File.Exists(_tempFilePath))
+			{
+				return;
+			}
+
+			if (File.Exists(_filePath))
+			{
+				File.Replace(_tempFilePath, _filePath, null);
+			}
+			else
+			{
+				File.Move(_tempFilePath, _filePath);
 			}
 		}
 
@@ -47,9 +69,13 @@
 			return true;
 		}
 
+		/// <summary>
+		/// Gets the stream the save is written to. It must write to <see cref="_tempFilePath"/>.
+		/// </summary>
+		/// <returns>The write stream.</returns>
 		protected virtual StreamWriter GetWriteStream()
 		{
-			return new StreamWriter(new FileStream(_filePath, FileMode.Create));
+			return new StreamWriter(new FileStream(_tempFilePath, FileMode.Create));
 		}
 
 		protected virtual StreamReader GetReadStream()
