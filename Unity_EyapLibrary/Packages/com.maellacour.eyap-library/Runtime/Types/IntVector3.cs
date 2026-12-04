@@ -4,8 +4,13 @@
 	using UnityEngine;
 
 	/// <summary>
-	/// A 2-dimensional vector with integer components
+	/// A 3-dimensional vector with integer components
 	/// </summary>
+	/// <remarks>
+	/// Unlike <see cref="Vector3Int"/>, this type is marked <see cref="SerializableAttribute"/>, so serializers that
+	/// require it (such as <c>BinaryFormatter</c>) can save it. It also has a manhattan distance, a truncating
+	/// conversion from <see cref="Vector3"/> and a multiplication by a float.
+	/// </remarks>
 	[Serializable]
 	public struct IntVector3 : IEquatable<IntVector3>
 	{
