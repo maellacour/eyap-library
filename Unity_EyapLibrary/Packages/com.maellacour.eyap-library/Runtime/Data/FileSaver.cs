@@ -7,13 +7,13 @@
 	{
 		protected readonly string _filePath;
 
-        /// <summary>
-        /// Instantiate a file saver, for managing save/load.
-        /// PlayersPrefs are also easy to use, but should not be used according to unity forum.
-        /// </summary>
-        /// <param name="filename">The filename (including extension) to use.</param>
-        /// <remarks><paramref name="filename" /> is relative to <see cref="Application.persistentDataPath" /></remarks>
-        protected FileSaver(string filename)
+		/// <summary>
+		/// Instantiate a file saver, for managing save/load.
+		/// PlayersPrefs are also easy to use, but should not be used according to unity forum.
+		/// </summary>
+		/// <param name="filename">The filename (including extension) to use.</param>
+		/// <remarks><paramref name="filename" /> is relative to <see cref="Application.persistentDataPath" /></remarks>
+		protected FileSaver(string filename)
 		{
 			_filePath = GetFinalSaveFilename(filename);
 		}
