@@ -98,16 +98,16 @@ eyap-library/
 |---|---|---|
 | `EyapLibrary.AtomsHelpers` | EyapLibrary.AtomsHelpers | MonoBehaviour wrappers for Unity Atoms variables (OnEnableInvoke, Referencers) |
 | `EyapLibrary.CommonManagers` | EyapLibrary.CommonManagers | Game-level managers, e.g. pause menu |
-| `EyapLibrary.Data` | EyapLibrary.Data | Data persistence abstraction: JsonSaver, EncryptedJsonSaver (BinarySaver is deprecated) |
+| `EyapLibrary.Data` | EyapLibrary.Data | Data persistence abstraction: JsonSaver, EncryptedJsonSaver |
 | `EyapLibrary.Extensions` | EyapLibrary.Extensions | Extension methods: GameObject, String, Transform, Enumerable |
 | `EyapLibrary.FilesManagement` | EyapLibrary.FilesManagement | File system utilities (e.g. find latest file matching a pattern) |
 | `EyapLibrary.GeometryAndPlacement` | EyapLibrary.GeometryAndPlacement | Geometric helpers: CircleHelper (evenly spaced points on a circle) |
 | `EyapLibrary.GeometryAndPlacement.RandomPoints` | EyapLibrary.GeometryAndPlacement.RandomPoints | Uniform and Poisson disk random point generation in 2D/3D |
 | `EyapLibrary.LocalizationHelpers` | EyapLibrary.LocalizationHelpers | Smart String variables backed by Unity Atoms variables (IntAtomSmartVariable, etc.); see the module README |
-| `EyapLibrary.TMPHelpers` | EyapLibrary.TMPHelpers | TextMeshPro display helpers: TMPTextDisplayer, TMPInputFieldDisplayer |
+| `EyapLibrary.TMPHelpers` | EyapLibrary.TMPHelpers | TextMeshPro display helpers: TMPTextDisplayer, TMPInputFieldDisplayer, VersionDisplayer |
 | `EyapLibrary.Types` | EyapLibrary.Types | Custom serializable value types: IntVector2, IntVector3 (marked `[Serializable]`, unlike Unity's Vector2Int / Vector3Int) |
 | `EyapLibrary.UI` | EyapLibrary.UI | UI components: Fader, StringParserToInt |
-| `EyapLibrary.Utils` | EyapLibrary.Utils | Singleton, PersistentSingleton, MathUtils, EnumUtils, VersionDisplayer |
+| `EyapLibrary.Utils` | EyapLibrary.Utils | Singleton, PersistentSingleton, MathUtils, EnumUtils |
 | `EyapLibrary.Editor` | EyapLibrary.Editor | Editor-only tools (see below) |
 
 ### Editor tools (`Editor/`)
