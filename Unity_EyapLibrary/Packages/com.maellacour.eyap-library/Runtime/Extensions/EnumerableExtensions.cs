@@ -12,7 +12,7 @@ namespace EyapLibrary.Extensions
 		/// <summary>
 		/// The random number generator used by the methods that do not take one
 		/// </summary>
-		public static Random rng = new Random();
+		private static readonly Random _rng = new Random();
 
 		/// <summary>
 		/// How the values given to Random and RandomOrDefault restrict the pick.
@@ -36,7 +36,7 @@ namespace EyapLibrary.Extensions
 		/// <typeparam name="T"></typeparam>
 		/// <param name="array">The enumerable to shuffle</param>
 		/// <returns>An enumerable with its values shuffled</returns>
-		public static IEnumerable<T> Shuffle<T>(this IEnumerable<T> e) => e.OrderBy(x => rng.Next());
+		public static IEnumerable<T> Shuffle<T>(this IEnumerable<T> e) => e.OrderBy(x => _rng.Next());
 
 		/// <summary>
 		/// Orders this enumerable randomly
@@ -83,7 +83,7 @@ namespace EyapLibrary.Extensions
 		/// <typeparam name="T"></typeparam>
 		/// <param name="e">The enumerable</param>
 		/// <returns>A random value from the enumerable</returns>
-		public static T Random<T>(this IEnumerable<T> e) => e.Random(rng);
+		public static T Random<T>(this IEnumerable<T> e) => e.Random(_rng);
 
 		/// <summary>
 		/// Returns a random element from the enumerable
@@ -129,7 +129,7 @@ namespace EyapLibrary.Extensions
 		/// <typeparam name="T"></typeparam>
 		/// <param name="e">The enumerable</param>
 		/// <returns>A random value from the enumerable or default(T) if the enumerable is empty</returns>
-		public static T RandomOrDefault<T>(this IEnumerable<T> e) => e.RandomOrDefault(rng);
+		public static T RandomOrDefault<T>(this IEnumerable<T> e) => e.RandomOrDefault(_rng);
 
 		/// <summary>
 		/// Returns a random element from the enumerable or default(T) if the enumerable is empty
@@ -178,7 +178,7 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeighted<T>(this IEnumerable<T> e, Func<T, double> weightSelector)
-			=> RandomWeightedCore(e, rng, weightSelector, false);
+			=> RandomWeightedCore(e, _rng, weightSelector, false);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights
@@ -201,7 +201,7 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeighted<T>(this IEnumerable<T> e, IDictionary<T, double> weights)
-			=> RandomWeightedCore(e, rng, t => weights[t], false);
+			=> RandomWeightedCore(e, _rng, t => weights[t], false);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights
@@ -224,7 +224,7 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, Func<T, double> weightSelector)
-			=> RandomWeightedCore(e, rng, weightSelector, true);
+			=> RandomWeightedCore(e, _rng, weightSelector, true);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty
@@ -247,7 +247,7 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, IDictionary<T, double> weights)
-			=> RandomWeightedCore(e, rng, t => weights[t], true);
+			=> RandomWeightedCore(e, _rng, t => weights[t], true);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty

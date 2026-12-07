@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-07
+
+### Changed
+
+- **BREAKING** Move `VersionDisplayer` from Utils to TMPHelpers: it is now `EyapLibrary.TMPHelpers.VersionDisplayer`, in the `EyapLibrary.TMPHelpers` assembly, and the Utils assembly no longer references TextMeshPro. The script keeps its GUID, so components already in scenes and prefabs keep working; code using the type must change its namespace, and its assembly definition must reference `EyapLibrary.TMPHelpers`.
+- **BREAKING** Extensions: the shared `EnumerableExtensions.rng` field is private. Use the overloads taking a `System.Random` to control the random results.
+
+### Removed
+
+- **BREAKING** Data: remove `BinarySaver`, deprecated in 2.5.0. Use `JsonSaver` or `EncryptedJsonSaver`.
+- **BREAKING** Utils: remove `MathUtils.Clamp`, deprecated in 2.5.0. Use `System.Math.Clamp`.
+- **BREAKING** RandomPoints: remove `UniformRandomPoint3D.GetInMeshByDiscarding`, deprecated in 2.5.0. It was never implemented.
+
 ## [2.5.0] - 2026-12-07
 
 ### Added
