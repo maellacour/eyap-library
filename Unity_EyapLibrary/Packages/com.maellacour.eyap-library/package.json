@@ -1,6 +1,6 @@
 {
   "name": "com.maellacour.eyap-library",
-  "version": "2.5.0",
+  "version": "3.0.0",
   "displayName": "Eyap Library",
   "description": "My library of common tools and methods for my unity projects.",
   "unity": "6000.0",
