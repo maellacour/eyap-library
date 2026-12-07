@@ -3,43 +3,56 @@ namespace EyapLibrary.TMPHelpers
 	using TMPro;
 	using UnityEngine;
 
+	/// <summary>
+	/// Displays a value in a TMP text through a format string, such as "Score: {0:D3}".
+	/// </summary>
 	public class TMPTextSmartDisplayer : TMPTextDisplayerBase
 	{
+		/// <summary>
+		/// The composite format string, in which {0} is the value.
+		/// </summary>
 		[SerializeField] protected string _textFormat = "{0}";
 
+		/// <inheritdoc />
 		public override void UpdateTextField(string value)
 		{
-			_tmpText?.SetText(string.Format(_textFormat, value));
+			SetText(string.Format(_textFormat, value));
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(int value)
 		{
-			_tmpText?.SetText(string.Format(_textFormat, value));
+			SetText(string.Format(_textFormat, value));
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(float value)
 		{
-			_tmpText?.SetText(string.Format(_textFormat, value));
+			SetText(string.Format(_textFormat, value));
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(bool value)
 		{
-			_tmpText?.SetText(string.Format(_textFormat, value));
+			SetText(string.Format(_textFormat, value));
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(Vector3 value)
 		{
-			_tmpText?.SetText(string.Format(_textFormat, value));
+			SetText(string.Format(_textFormat, value));
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(Vector2 value)
 		{
-			_tmpText?.SetText(string.Format(_textFormat, value));
+			SetText(string.Format(_textFormat, value));
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(object value)
 		{
-			_tmpText?.SetText(string.Format(_textFormat, value));
+			SetText(string.Format(_textFormat, value));
 		}
 	}
 }

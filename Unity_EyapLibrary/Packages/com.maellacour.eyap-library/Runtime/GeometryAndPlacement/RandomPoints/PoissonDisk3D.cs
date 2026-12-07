@@ -81,7 +81,7 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			while (activeSamples.Count > 0)
 			{
 				// Pick a random active sample
-				int randomActiveIndex = UnityEngine.Random.Range(0, activeSamples.Count);
+				int randomActiveIndex = rng.Next(activeSamples.Count);
 				Vector3 sample = activeSamples[randomActiveIndex];
 
 				attemptIndex = 0;

@@ -22,8 +22,8 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 		/// Get a uniform-random point inside the annulus (2D) shape.
 		/// The shape is centered on (0, 0).
 		/// </summary>
-		/// <param name="width">The width of the cuboid.</param>
-		/// <param name="length">The length of the cuboid.</param>
+		/// <param name="internalRadius">The radius of the hole.</param>
+		/// <param name="externalRadius">The radius of the disk.</param>
 		/// <param name="randomValue1">The first random value to use.</param>
 		/// <param name="randomValue2">The second random value to use.</param>
 		/// <returns>A random point inside the shape.</returns>
@@ -36,11 +36,11 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			}
 			if (internalRadius <= 0)
 			{
-				throw new ArgumentException("The internal radius needs to be strictly positive.", "internal");
+				throw new ArgumentException("The internal radius needs to be strictly positive.", "internalRadius");
 			}
 			if (internalRadius >= externalRadius)
 			{
-				throw new ArgumentException("The internal radius needs to be strictly greater than the external radius.", "internal");
+				throw new ArgumentException("The internal radius needs to be strictly smaller than the external radius.", "internalRadius");
 			}
 
 			// Implementation

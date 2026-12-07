@@ -1,43 +1,54 @@
 namespace EyapLibrary.TMPHelpers
 {
+	using System;
 	using TMPro;
 	using UnityEngine;
 
+	/// <summary>
+	/// Displays a value as it is in a TMP input field.
+	/// </summary>
 	public class TMPInputFieldDisplayer : TMPInputFieldDisplayerBase
 	{
+		/// <inheritdoc />
 		public override void UpdateTextField(string value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value);
+			SetText(value);
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(int value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value.ToString());
+			SetText(value.ToString());
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(float value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value.ToString());
+			SetText(value.ToString());
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(bool value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value.ToString());
+			SetText(value.ToString());
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(Vector3 value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value.ToString());
+			SetText(value.ToString());
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(Vector2 value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value.ToString());
+			SetText(value.ToString());
 		}
 
+		/// <inheritdoc />
 		public override void UpdateTextField(object value)
 		{
-			_tmpInputField?.SetTextWithoutNotify(value.ToString());
+			SetText(Convert.ToString(value));
 		}
 	}
 }

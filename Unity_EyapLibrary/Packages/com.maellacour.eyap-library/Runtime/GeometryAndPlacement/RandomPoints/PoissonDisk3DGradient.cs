@@ -4,6 +4,10 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 	using System;
 	using System.Collections.Generic;
 
+	/// <summary>
+	/// Class that contains the methods for 3D Poisson Sampling with a minimal distance that depends on the position.
+	/// Only the cube is supported as of now.
+	/// </summary>
 	public static class PoissonDisk3DGradient
 	{
 		/// <summary>
@@ -96,7 +100,7 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			while (activeSamples.Count > 0)
 			{
 				// Pick a random active sample
-				int randomActiveIndex = UnityEngine.Random.Range(0, activeSamples.Count);
+				int randomActiveIndex = rng.Next(activeSamples.Count);
 				Vector3 sample = activeSamples[randomActiveIndex];
 				float currentRadius = minRadiusMinimal + gradient(sample) * gradientCoefficient;
 				float sqrRadius = currentRadius * currentRadius;  // radius squared

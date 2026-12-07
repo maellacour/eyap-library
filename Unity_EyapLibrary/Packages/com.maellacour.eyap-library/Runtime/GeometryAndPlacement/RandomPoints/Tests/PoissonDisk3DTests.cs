@@ -46,5 +46,28 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints.Tests
 				Assert.IsTrue(point.z >= -cuboidDimensions.z * 0.5f && point.z <= cuboidDimensions.z * 0.5f);
 			}
 		}
+
+		[Test]
+		public void GetCuboidSampling_SameSeed_ReturnsSamePoints()
+		{
+			Vector3 cuboidDimensions = new Vector3(5f, 5f, 5f);
+
+			List<Vector3> points1 = PoissonDisk3D.GetCuboidSampling(cuboidDimensions, 1f, new System.Random(42));
+			List<Vector3> points2 = PoissonDisk3D.GetCuboidSampling(cuboidDimensions, 1f, new System.Random(42));
+
+			CollectionAssert.AreEqual(points1, points2);
+		}
+
+		[Test]
+		public void GradientGetCuboidSampling_SameSeed_ReturnsSamePoints()
+		{
+			Vector3 cuboidDimensions = new Vector3(5f, 5f, 5f);
+			PoissonDisk3DGradient.Gradient gradient = position => Mathf.Clamp01(position.x / cuboidDimensions.x + 0.5f);
+
+			List<Vector3> points1 = PoissonDisk3DGradient.GetCuboidSampling(cuboidDimensions, 0.5f, 1f, gradient, new System.Random(42));
+			List<Vector3> points2 = PoissonDisk3DGradient.GetCuboidSampling(cuboidDimensions, 0.5f, 1f, gradient, new System.Random(42));
+
+			CollectionAssert.AreEqual(points1, points2);
+		}
 	}
 }

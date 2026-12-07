@@ -3,8 +3,7 @@
     "rootNamespace": "",
     "references": [
         "UnityAtoms.UnityAtomsBaseAtoms.Runtime",
-        "UnityAtoms.UnityAtomsCore.Runtime",
-        "Unity.TextMeshPro"
+        "UnityAtoms.UnityAtomsCore.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -4,11 +4,20 @@ namespace EyapLibrary.AtomsHelpers.OnEnableInvokes
 	using UnityEngine;
 	using UnityEngine.Events;
 
+	/// <summary>
+	/// Invokes a Unity Event with the value of an Atoms variable each time the component is enabled.
+	/// </summary>
+	/// <typeparam name="T">Type of the value held by the Atoms variable.</typeparam>
+	/// <typeparam name="V">Type of the Atoms variable.</typeparam>
+	/// <typeparam name="UER">Type of the Unity Event response.</typeparam>
 	public abstract class AtomVariableOnEnableInvoke<T, V, UER> : MonoBehaviour
 		where V : AtomBaseVariable<T>
 		where UER : UnityEvent<T>
 	{
 
+		/// <summary>
+		/// The Atoms variable whose value is sent.
+		/// </summary>
 		[SerializeField] protected V _variable;
 
 		/// <summary>
@@ -17,6 +26,9 @@ namespace EyapLibrary.AtomsHelpers.OnEnableInvokes
 		/// </summary>
 		public UER _unityEventResponse = null;
 
+		/// <summary>
+		/// Invokes the response with the current value of the variable.
+		/// </summary>
 		protected virtual void OnEnable()
 		{
 			_unityEventResponse?.Invoke(_variable.Value);

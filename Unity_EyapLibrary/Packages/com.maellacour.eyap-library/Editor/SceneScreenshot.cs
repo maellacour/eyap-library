@@ -6,6 +6,10 @@ namespace EyapLibrary.Editor
 	using UnityEditor.ShortcutManagement;
 	using UnityEngine;
 
+	/// <summary>
+	/// Editor tool that captures the Scene View and the Game View as timestamped PNG files,
+	/// saved in the Screenshots folder at the project root.
+	/// </summary>
 	public static class SceneScreenshot
 	{
 		// Anchored to the Unity project root (next to Assets/, Packages/, etc.)
@@ -29,9 +33,9 @@ namespace EyapLibrary.Editor
 				return;
 			}
 
-			int w = (int)sceneView.position.width;
-			int h = (int)sceneView.position.height;
-			SaveCameraCapture(sceneView.camera, w, h, "SceneView");
+			// Pixel size of the view, which differs from its size in points on scaled displays.
+			Camera sceneCamera = sceneView.camera;
+			SaveCameraCapture(sceneCamera, sceneCamera.pixelWidth, sceneCamera.pixelHeight, "SceneView");
 		}
 
 		[MenuItem("Tools/EyapLibrary/Screenshots/Game View")]
@@ -44,7 +48,9 @@ namespace EyapLibrary.Editor
 				return;
 			}
 
-			SaveCameraCapture(cam, Screen.width, Screen.height, "GameView");
+			// Screen.width/height give the size of the editor window that is drawing, not the Game View.
+			Vector2 gameViewSize = Handles.GetMainGameViewSize();
+			SaveCameraCapture(cam, (int)gameViewSize.x, (int)gameViewSize.y, "GameView");
 		}
 
 		private static Camera FindFirstActiveCamera()

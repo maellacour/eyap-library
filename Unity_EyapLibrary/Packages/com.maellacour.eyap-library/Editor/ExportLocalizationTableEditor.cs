@@ -11,6 +11,9 @@ namespace EyapLibrary.Editor
 	/// </summary>
 	public class ExportLocalizationTableEditor
 	{
+		/// <summary>
+		/// Asks for a folder, then exports every String Table Collection of the project to a CSV file in it.
+		/// </summary>
 		[MenuItem("Tools/EyapLibrary/Localization/Export All CSV Files")]
 		public static void ExportAllCsv()
 		{

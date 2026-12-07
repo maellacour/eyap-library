@@ -4,14 +4,29 @@ namespace EyapLibrary.Extensions
 	using System.Linq;
 	using System.Collections.Generic;
 
+	/// <summary>
+	/// Extension methods for enumerables: random picks, shuffle and filters.
+	/// </summary>
 	public static class EnumerableExtensions
 	{
-		// The random number generator
+		/// <summary>
+		/// The random number generator used by the methods that do not take one
+		/// </summary>
 		public static Random rng = new Random();
 
+		/// <summary>
+		/// How the values given to Random and RandomOrDefault restrict the pick.
+		/// </summary>
 		public enum SelectionMode
 		{
+			/// <summary>
+			/// Pick only among the given values.
+			/// </summary>
 			Intersect,
+
+			/// <summary>
+			/// Pick among every element but the given values.
+			/// </summary>
 			Except
 		}
 
@@ -163,7 +178,19 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeighted<T>(this IEnumerable<T> e, Func<T, double> weightSelector)
-			=> RandomWeightedCore(e, e.ToDictionary(k => k, k => weightSelector(k)), false);
+			=> RandomWeightedCore(e, rng, weightSelector, false);
+
+		/// <summary>
+		/// Returns a random element from the enumerable, using weights
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <param name="e">The enumerable</param>
+		/// <param name="r">RNG to use</param>
+		/// <param name="weightSelector">Function that determines the probability of an item to be selected. Open scale
+		/// between 0 and <code>Double.MaxValue</code></param>
+		/// <returns></returns>
+		public static T RandomWeighted<T>(this IEnumerable<T> e, Random r, Func<T, double> weightSelector)
+			=> RandomWeightedCore(e, r, weightSelector, false);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights
@@ -174,7 +201,19 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeighted<T>(this IEnumerable<T> e, IDictionary<T, double> weights)
-			=> RandomWeightedCore(e, weights, false);
+			=> RandomWeightedCore(e, rng, t => weights[t], false);
+
+		/// <summary>
+		/// Returns a random element from the enumerable, using weights
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <param name="e">The enumerable</param>
+		/// <param name="r">RNG to use</param>
+		/// <param name="weights">The weights constraining the probability of an item to be selected. Open scale
+		/// between 0 and <code>Double.MaxValue</code></param>
+		/// <returns></returns>
+		public static T RandomWeighted<T>(this IEnumerable<T> e, Random r, IDictionary<T, double> weights)
+			=> RandomWeightedCore(e, r, t => weights[t], false);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty
@@ -185,7 +224,19 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, Func<T, double> weightSelector)
-			=> RandomWeightedCore(e, e.ToDictionary(k => k, k => weightSelector(k)), true);
+			=> RandomWeightedCore(e, rng, weightSelector, true);
+
+		/// <summary>
+		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <param name="e">The enumerable</param>
+		/// <param name="r">RNG to use</param>
+		/// <param name="weightSelector">Function that determines the probability of an item to be selected. Open scale
+		/// between 0 and <code>Double.MaxValue</code></param>
+		/// <returns></returns>
+		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, Random r, Func<T, double> weightSelector)
+			=> RandomWeightedCore(e, r, weightSelector, true);
 
 		/// <summary>
 		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty
@@ -196,13 +247,26 @@ namespace EyapLibrary.Extensions
 		/// between 0 and <code>Double.MaxValue</code></param>
 		/// <returns></returns>
 		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, IDictionary<T, double> weights)
-			=> RandomWeightedCore(e, weights, true);
+			=> RandomWeightedCore(e, rng, t => weights[t], true);
 
-		private static T RandomWeightedCore<T>(this IEnumerable<T> e, IDictionary<T, double> weights, bool fallbackToDefault)
+		/// <summary>
+		/// Returns a random element from the enumerable, using weights or default(T) if the enumerable is empty
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <param name="e">The enumerable</param>
+		/// <param name="r">RNG to use</param>
+		/// <param name="weights">The weights constraining the probability of an item to be selected. Open scale
+		/// between 0 and <code>Double.MaxValue</code></param>
+		/// <returns></returns>
+		public static T RandomWeightedOrDefault<T>(this IEnumerable<T> e, Random r, IDictionary<T, double> weights)
+			=> RandomWeightedCore(e, r, t => weights[t], true);
+
+		private static T RandomWeightedCore<T>(IEnumerable<T> e, Random r, Func<T, double> weightSelector, bool fallbackToDefault)
 		{
+			List<(T item, double weight)> weightedItems = e.Select(t => (t, weightSelector(t))).ToList();
 			double accWeight = 0;
-			double target = rng.NextDouble() * weights.Values.Sum();
-			IEnumerable<T> res = e.SkipWhile(t => (accWeight += weights[t]) < target);
+			double target = r.NextDouble() * weightedItems.Sum(w => w.weight);
+			IEnumerable<T> res = weightedItems.SkipWhile(w => (accWeight += w.weight) < target).Select(w => w.item);
 			return fallbackToDefault ? res.FirstOrDefault() : res.First();
 		}
 

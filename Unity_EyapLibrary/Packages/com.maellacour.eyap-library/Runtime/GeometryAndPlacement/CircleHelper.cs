@@ -3,6 +3,9 @@ namespace EyapLibrary.GeometryAndPlacement
 	using UnityEngine;
 	using System;
 
+	/// <summary>
+	/// Helper to place points on a circle.
+	/// </summary>
 	public static class CircleHelper
 	{
 		/// <summary>

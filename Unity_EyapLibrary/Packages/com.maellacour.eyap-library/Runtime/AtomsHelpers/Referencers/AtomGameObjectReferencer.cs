@@ -3,6 +3,10 @@ namespace EyapLibrary.AtomsHelpers.Referencers
 	using UnityEngine;
 	using UnityAtoms.BaseAtoms;
 
+	/// <summary>
+	/// Stores its GameObject in a GameObject Atoms variable on Awake,
+	/// so other objects can reach it through the variable.
+	/// </summary>
 	public class AtomGameObjectReferencer : MonoBehaviour
 	{
 		[SerializeField] private GameObjectVariable _gameObjectVariableRef;
