@@ -221,30 +221,5 @@ namespace EyapLibrary.GeometryAndPlacement.RandomPoints
 			}
 			return point;
 		}
-
-		/// <summary>
-		/// Get a uniform-random point inside the sphere shape.
-		/// </summary>
-		/// <param name="holeRadius">The radius of the hole.</param>
-		/// <param name="externalRadius">The radius of the sphere.</param>
-		/// <returns>A random point inside the shape.</returns>
-		[Obsolete("Not implemented: always throws NotImplementedException. Will be removed in the next major version.")]
-		public static Vector3 GetInMeshByDiscarding(Mesh mesh, System.Random rng)
-		{
-			//TODO
-			throw new NotImplementedException();
-		}
-
-		/// <summary>
-		/// Check if the given point is inside the given mesh.
-		/// </summary>
-		/// <param name="point">Point that need to be checked.</param>
-		/// <param name="mesh">The mesh the point will be checked against.</param>
-		/// <returns>True if the point is inside, False otherwise.</returns>
-		private static bool IsPointInsideMesh(Vector3 point, Mesh mesh)
-		{
-			// TODO
-			throw new NotImplementedException();
-		}
 	}
 }
