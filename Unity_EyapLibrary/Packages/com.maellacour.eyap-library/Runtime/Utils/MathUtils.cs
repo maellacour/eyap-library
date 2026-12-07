@@ -60,34 +60,6 @@ namespace EyapLibrary.Utils
 		#endregion
 
 		/// <summary>
-		/// Clamps a value between a minimum int and maximum int value.
-		/// </summary>
-		/// <param name="value">The value to clamp.</param>
-		/// <param name="min">The minimum value.</param>
-		/// <param name="max">The maximum value, need to be more than min.</param>
-		/// <returns>The clamped value.</returns>
-		[Obsolete("Use System.Math.Clamp instead, which also throws when min is greater than max.")]
-		public static int Clamp(int value, int min, int max)
-		{
-			if (min > max)
-			{
-				throw new ArgumentOutOfRangeException("max", max, "Max is less than min.");
-			}
-			else if (value < min)
-			{
-				return min;
-			}
-			else if (value > max)
-			{
-				return max;
-			}
-			else
-			{
-				return value;
-			}
-		}
-
-		/// <summary>
 		/// Return the modulo of dividend % divisor, even when dividend is negative (which is not the case of native c# modulo operator)
 		/// </summary>
 		/// <param name="dividend">The dividend</param>
